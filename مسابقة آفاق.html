@@ -1,0 +1,458 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مسابقة آفاق</title>
+<meta name="claude:search" content="لعبة أسئلة عشوائية بالعربية لنادي آفاق العلمي في التسويق الرقمي وريادة الأعمال والتجارة الإلكترونية والاقتصاد والبحث العلمي والمهارات الناعمة. لعب فردي أو بالفرق مع مؤقت ونقاط ووسائل مساعدة. Arabic trivia quiz game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* layout: single centred stage; a horizon arc where the sun rises with each question */
+:root{--bg:#f3f4f6;--card:#ffffff;--fg:#17203a;--mute:#5d6680;--line:#d9dce5;--gold:#7f6724;--sun:#d9a21b;--on-gold:#fff;--ok:#146c43;--ok-bg:#e2f3ea;--bad:#a3262f;--bad-bg:#fbe6e8;
+--display:'Reem Kufi',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1428;--card:#172039;--fg:#eef0f8;--mute:#a2abc6;--line:#2c3758;--gold:#e0b84a;--sun:#f2c14e;--on-gold:#17203a;--ok:#7ddcab;--ok-bg:#123729;--bad:#ff9aa2;--bad-bg:#43202a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1428;--card:#172039;--fg:#eef0f8;--mute:#a2abc6;--line:#2c3758;--gold:#e0b84a;--sun:#f2c14e;--on-gold:#17203a;--ok:#7ddcab;--ok-bg:#123729;--bad:#ff9aa2;--bad-bg:#43202a;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+main{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.35}
+h1{font-size:2.6rem;color:var(--gold)}h2{font-size:1.35rem}
+p{margin:0}.mute{color:var(--mute);font-size:.9rem}
+header{text-align:center}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 16px}
+button:hover:not(:disabled){border-color:var(--gold)}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.primary{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700;padding:13px 22px;font-size:1.05rem}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);font-weight:700}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;margin-bottom:8px;padding:0}
+input[type=text]{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;flex:1 1 140px}
+section{display:flex;flex-direction:column;gap:18px}
+.horizon{width:100%;max-width:360px;margin:0 auto;display:block}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.timer{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--sun)}
+.timer.low i{background:var(--bad)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.qcard h2{margin-top:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;padding:13px 14px}
+.opt b{font-family:var(--display);color:var(--gold);min-width:1.4em;text-align:center}
+.opt:disabled{opacity:1}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt.ok b,.opt.bad b{color:inherit}
+.opt.gone{opacity:.25}
+.note{border-top:2px solid var(--gold);padding-top:12px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.team{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;overflow-wrap:anywhere}
+.team.now{border-color:var(--gold);background:var(--card)}
+.team strong{display:block;font-size:1.4rem;font-family:var(--display);font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:3.4rem;color:var(--gold);text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
+.center{text-align:center}
+ol{padding-inline-start:20px;margin:0;display:flex;flex-direction:column;gap:12px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tools button{padding:5px 11px;font-size:.88rem}
+.stagebox{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.stagebox .horizon{margin:0;flex:1;min-width:0}
+#mascot{width:70px;height:70px;flex:none}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.steps span{border:1.5px solid var(--line);border-radius:8px;text-align:center;font-size:.78rem;padding:4px 2px}
+.steps span.lit{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+.steps span.cur{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{translate:-8px}75%{translate:8px}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+dialog{background:var(--card);color:var(--fg);border:1.5px solid var(--gold);border-radius:14px;width:min(560px,calc(100% - 24px));padding:18px}
+dialog::backdrop{background:rgba(8,12,28,.65)}
+.scroll{overflow-x:auto;margin-block:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.badges span{border:1.5px dashed var(--line);border-radius:20px;padding:3px 12px;font-size:.85rem;color:var(--mute)}
+.badges span.got{border:1.5px solid var(--gold);color:var(--gold);font-weight:700}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+
+<main dir="rtl" lang="ar">
+<header>
+  <h1>مسابقة آفاق</h1>
+  <p class="mute">نادي آفاق العلمي · جامعة قسنطينة 2 · بصمتك الرقمية تصنع الأثر</p>
+</header>
+<nav class="tools" aria-label="أدوات اللعبة">
+  <button id="rankbtn">الترتيب</button><button id="sound" class="chip" aria-pressed="true">المؤثرات</button><button id="music" class="chip" aria-pressed="false">الموسيقى</button><button id="nextp">اللاعب التالي</button><button id="full">ملء الشاشة</button>
+</nav>
+<div class="stagebox">
+<svg id="mascot" viewBox="0 0 70 70" role="img" aria-label="شعاع، رفيق اللعبة">
+  <g stroke="var(--sun)" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M12 12l6 6M58 12l-6 6M3 35h8M59 35h8"/></g>
+  <circle cx="35" cy="38" r="22" fill="var(--sun)"/>
+  <g id="eyes" fill="#17203a"><circle cx="27" cy="34" r="3"/><circle cx="43" cy="34" r="3"/></g>
+  <path id="mouth" d="M26 46 Q35 52 44 46" fill="none" stroke="#17203a" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<svg class="horizon" viewBox="0 0 360 96" aria-hidden="true">
+  <path d="M30 84 A150 70 0 0 1 330 84" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 6"/>
+  <circle id="sun" cx="330" cy="84" r="11" fill="var(--sun)"/>
+  <rect x="0" y="84" width="360" height="12" fill="var(--bg)"/>
+  <line x1="0" y1="84" x2="360" y2="84" stroke="var(--gold)" stroke-width="2"/>
+</svg>
+</div>
+<p class="center mute" id="say" aria-live="polite">مرحباً، أنا شعاع. اختر تحديك!</p>
+
+<section id="setup">
+  <fieldset><legend>نمط اللعب</legend><div class="row" id="kind"></div><p class="mute" id="kindinfo"></p></fieldset>
+  <input type="text" id="player" maxlength="20" placeholder="اسم اللاعب (لدخول الترتيب)" aria-label="اسم اللاعب">
+  <fieldset id="fmode"><legend>فردي أم فرق؟</legend><div class="row" id="mode"></div></fieldset>
+  <div class="row" id="names" hidden></div>
+  <fieldset id="fcats"><legend>المجالات</legend><div class="row" id="cats"></div></fieldset>
+  <fieldset><legend>المستوى</legend><div class="row" id="level"></div></fieldset>
+  <fieldset id="fcount"><legend>عدد الأسئلة</legend><div class="row" id="count"></div></fieldset>
+  <fieldset id="ftime"><legend>وقت كل سؤال</legend><div class="row" id="time"></div></fieldset>
+  <button class="primary" id="start">ابدأ المسابقة</button>
+  <p class="mute center" id="best"></p>
+</section>
+
+<section id="game" hidden>
+  <div class="teams" id="board"></div>
+  <div class="steps" id="steps"></div>
+  <div class="hud"><span id="progress"></span><span id="clock"></span><span id="score"></span></div>
+  <div class="timer" id="bar"><i></i></div>
+  <div class="qcard"><p class="mute" id="meta"></p><h2 id="q"></h2></div>
+  <div class="opts" id="opts"></div>
+  <div class="row" id="helps">
+    <button id="h50">حذف إجابتين</button><button id="htime">+15 ثانية</button><button id="hskip">تغيير السؤال</button>
+  </div>
+  <div class="note" id="note" hidden aria-live="polite"><p id="verdict"></p><p id="why"></p></div>
+  <button class="primary" id="next" hidden></button>
+  <div class="row"><button id="quit">إنهاء الجولة</button></div>
+  <p class="mute">على الحاسوب: المفاتيح 1–4 للإجابة، و Enter للمتابعة.</p>
+</section>
+
+<section id="end" hidden>
+  <h2 class="center" id="title"></h2>
+  <div class="big" id="final"></div>
+  <p class="center" id="summary"></p>
+  <div class="row" id="saverow"><input type="text" id="savename" maxlength="20" placeholder="اكتب اسمك" aria-label="اسمك في الترتيب"><button id="savebtn">حفظ في الترتيب</button></div>
+  <div class="badges" id="badges"></div>
+  <div class="row" style="justify-content:center"><button class="primary" id="again">جولة جديدة</button><button id="review">مراجعة الإجابات</button><button id="share">نسخ النتيجة</button></div>
+  <ol id="log" hidden></ol>
+</section>
+<dialog id="rank" aria-label="الترتيب">
+  <h2>لوحة الترتيب</h2>
+  <div class="row" id="rkind"></div>
+  <div class="row" id="rwhen" style="margin-top:8px"></div>
+  <div class="scroll"><table><thead id="rhead"></thead><tbody id="rbody"></tbody></table></div>
+  <div class="row"><button class="primary" id="rclose">إغلاق</button><button id="rclear">مسح الترتيب</button></div>
+</dialog>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+const CATS={mk:'التسويق الرقمي',co:'صناعة المحتوى',st:'ريادة الأعمال',ec:'التجارة الإلكترونية',fi:'المالية والاقتصاد',rs:'البحث العلمي والبيانات',ss:'المهارات الناعمة'};
+// [question, correct, wrong, wrong, wrong, explanation, level 1-3]
+const BANK={
+mk:[
+["ماذا يعني اختصار SEO؟","تحسين محركات البحث","التسويق عبر البريد","الإعلان المدفوع","إدارة علاقات الزبائن","Search Engine Optimization: تحسين الموقع ليظهر أعلى في النتائج غير المدفوعة.",1],
+["كيف يُحسب معدل النقر CTR؟","النقرات ÷ مرات الظهور × 100","المبيعات ÷ التكلفة × 100","المتابعون ÷ المنشورات","التكلفة ÷ النقرات","CTR يقيس نسبة من نقروا من بين من شاهدوا.",2],
+["ما المقصود بالجمهور المستهدف؟","الفئة الأرجح أن تهتم بالمنتج","كل مستخدمي الإنترنت","متابعو المنافس فقط","موظفو الشركة","تحديد الفئة بدقة يقلل الهدر في ميزانية الإعلان.",1],
+["إعلان كلّف 5000 دج وجلب 50 نقرة. ما تكلفة النقرة CPC؟","100 دج","10 دج","50 دج","250 دج","تكلفة النقرة = 5000 ÷ 50 = 100 دج.",2],
+["ما هو اختبار A/B؟","مقارنة نسختين لمعرفة الأفضل أداءً","نشر الإعلان مرتين","تقسيم الميزانية على سنتين","فحص أمان الموقع","نغيّر عنصراً واحداً ونقارن النتائج على جمهورين متشابهين.",2],
+["ماذا يعني مصطلح CTA في الإعلان؟","دعوة إلى اتخاذ إجراء","تكلفة اكتساب الزبون","تحليل المنافسين","عنوان الحملة","Call To Action مثل: سجّل الآن أو اطلب اليوم.",1],
+["ما هو ترتيب مراحل نموذج AIDA؟","انتباه، اهتمام، رغبة، فعل","اهتمام، انتباه، فعل، رغبة","رغبة، فعل، انتباه، اهتمام","تحليل، تنفيذ، قرار، تقييم","Attention ثم Interest ثم Desire ثم Action.",3],
+["أي مقياس يعبّر عن العائد على الإنفاق الإعلاني؟","ROAS","CPM","CTR","SEO","ROAS = الإيرادات الناتجة عن الإعلان ÷ تكلفته.",3]],
+co:[
+["ما وظيفة «الخطاف» (Hook) في الفيديو القصير؟","جذب الانتباه في الثواني الأولى","إنهاء الفيديو","إضافة الموسيقى","ذكر حقوق النشر","إن لم تجذب المشاهد في البداية فسيمرر الفيديو.",1],
+["ما هو تقويم المحتوى؟","خطة زمنية لما سيُنشر ومتى وأين","قائمة المتابعين","برنامج لتعديل الصور","إحصائيات الشهر الماضي","يساعد على الانتظام وتوزيع المهام داخل الفريق.",1],
+["ما المقصود بالمحتوى الذي ينشئه المستخدمون UGC؟","محتوى ينتجه الزبائن عن العلامة","محتوى تكتبه الإدارة","إعلانات مدفوعة","محتوى منسوخ من المنافسين","يزيد المصداقية لأنه يأتي من تجربة حقيقية.",2],
+["ما الأبعاد الشائعة للفيديو العمودي (Reels)؟","9:16","16:9","1:1","4:3","9:16 تملأ شاشة الهاتف عمودياً.",1],
+["ما هو السرد القصصي في التسويق؟","إيصال الرسالة عبر قصة بشخصية وتحدٍّ وحل","كتابة مواصفات المنتج فقط","نشر الأسعار يومياً","تكرار اسم العلامة","القصص أسهل تذكراً من قوائم المواصفات.",1],
+["وجدت صورة جميلة على الإنترنت. ما التصرف الصحيح قبل نشرها؟","التأكد من رخصة استعمالها أو أخذ إذن صاحبها","نشرها مباشرة","قص العلامة المائية","تغيير ألوانها","ظهور الصورة على الإنترنت لا يعني أنها حرة الاستعمال.",2],
+["أي رقم يدل أكثر على تفاعل الجمهور مع المنشور؟","نسبة الحفظ والمشاركة والتعليق","عدد المنشورات","عدد الوسوم المستعملة","طول النص","التفاعل يظهر أن المحتوى أفاد الناس أو حرّكهم.",2],
+["ما هي «شخصية المشتري» (Buyer Persona)؟","وصف تخيلي مبني على بيانات للزبون المثالي","المؤثر الذي يروج للمنتج","مدير المبيعات","شعار العلامة","تساعد على كتابة محتوى يخاطب حاجات حقيقية.",2]],
+st:[
+["ماذا يعني MVP في المؤسسات الناشئة؟","المنتج الأدنى القابل للتجربة","أفضل موظف","خطة التسويق السنوية","القيمة السوقية للمشروع","Minimum Viable Product: أبسط نسخة تختبر بها فرضيتك مع زبائن حقيقيين.",1],
+["كم خانة يضم نموذج العمل التجاري (Business Model Canvas)؟","9","5","7","12","منها شرائح الزبائن والقيمة المقترحة والقنوات ومصادر الإيرادات.",2],
+["أي قرار وزاري جزائري يتعلق بمشروع «شهادة جامعية - مؤسسة ناشئة»؟","القرار 1275","القرار 18-05","القرار 90-11","القرار 2030","يسمح للطالب بتحويل مذكرة تخرجه إلى مشروع مؤسسة ناشئة.",2],
+["ما معنى «التمحور» (Pivot)؟","تغيير جوهري في اتجاه المشروع بناءً على ما تعلمته","إغلاق المشروع","توظيف مدير جديد","رفع الأسعار","التمحور استجابة لدليل من السوق مع الاستفادة مما بُني.",2],
+["ما أول خطوة سليمة قبل تطوير تطبيق جديد؟","التحقق من وجود مشكلة حقيقية لدى الزبائن","تصميم الشعار","استئجار مكتب","شراء إعلانات","كثير من المشاريع تفشل لأنها تبني ما لا يحتاجه أحد.",1],
+["ماذا يعني التمويل الذاتي (Bootstrapping)؟","الانطلاق بموارد المؤسسين وإيرادات المشروع","الحصول على قرض ضخم","بيع المشروع","التمويل من البورصة","يحافظ على ملكية المؤسسين لكنه يحد من سرعة التوسع.",2],
+["من يمنح «علامة مؤسسة ناشئة» في الجزائر؟","لجنة وطنية مختصة","البلدية","الغرفة الفلاحية","إدارة الجامعة وحدها","أُنشئت اللجنة بالمرسوم التنفيذي 20-254 لسنة 2020.",3],
+["في تحليل SWOT، أيّ العناصر خارجية؟","الفرص والتهديدات","القوة والضعف","القوة والفرص","الضعف والتهديدات","القوة والضعف داخليان، أما الفرص والتهديدات فمن البيئة المحيطة.",2]],
+ec:[
+["ما المقصود بالدفع عند الاستلام؟","يدفع الزبون حين يصله الطلب","يدفع قبل الطلب بشهر","يدفع البائع للزبون","الدفع بالتقسيط البنكي","طريقة منتشرة في الجزائر، وتحتاج إلى تأكيد الطلبات لتقليل المرتجعات.",1],
+["أي قانون ينظم التجارة الإلكترونية في الجزائر؟","القانون 18-05","القانون 90-11","القانون 04-08","القانون 20-254","القانون 18-05 المؤرخ في ماي 2018.",3],
+["ما معنى معدل التحويل؟","نسبة الزوار الذين أتموا الشراء","تحويل العملة","نسبة الطلبات المرتجعة","عدد المنتجات","مثلاً: 3 مشترين من كل 100 زائر = 3%.",1],
+["ما هو الدروبشيبينغ؟","البيع دون تخزين، والمورد يشحن للزبون","الشحن بالطائرة فقط","بيع السلع المستعملة","متجر بلا زبائن","يقلل رأس المال لكنه يضعف التحكم في الجودة والتوصيل.",1],
+["ماذا يعني B2C؟","من المؤسسة إلى المستهلك","من المؤسسة إلى المؤسسة","من المستهلك إلى المستهلك","من الحكومة إلى المؤسسة","Business to Consumer.",1],
+["ما هي «السلة المتروكة»؟","منتجات أضيفت ولم يكتمل شراؤها","منتجات منتهية الصلاحية","طرود ضائعة","طلبات ملغاة بعد التسليم","تبسيط خطوات الدفع والتذكير يساعدان على استرجاعها.",2],
+["متجر حقق 200000 دج من 40 طلباً. ما متوسط قيمة الطلب؟","5000 دج","2000 دج","8000 دج","500 دج","200000 ÷ 40 = 5000 دج.",2],
+["علامَ يدل HTTPS في موقع المتجر؟","اتصال مشفّر بين المتصفح والموقع","أن المنتجات أصلية","أن التوصيل مجاني","أن الموقع حكومي","التشفير يحمي البيانات أثناء النقل لكنه لا يضمن أمانة البائع.",2]],
+fi:[
+["ما هي نقطة التعادل؟","المستوى الذي تتساوى فيه الإيرادات مع التكاليف","أعلى ربح ممكن","بداية السنة المالية","تساوي سعرين","عندها لا ربح ولا خسارة.",1],
+["أي مما يلي تكلفة ثابتة غالباً؟","إيجار المحل","المواد الأولية","تغليف كل طلب","عمولة كل عملية بيع","الإيجار لا يتغير بتغير حجم المبيعات في المدى القصير.",1],
+["تكاليف ثابتة 60000 دج، سعر الوحدة 500 دج، وتكلفتها المتغيرة 200 دج. كم وحدة للتعادل؟","200","120","300","85","60000 ÷ (500 − 200) = 200 وحدة.",3],
+["ما هو التضخم؟","ارتفاع مستمر في المستوى العام للأسعار","ارتفاع سعر سلعة واحدة ليوم","زيادة الأجور","انخفاض البطالة","يقلل القدرة الشرائية للنقود.",1],
+["حسب قانون الطلب، إذا ارتفع السعر (مع ثبات العوامل الأخرى) فإن الكمية المطلوبة:","تنخفض","ترتفع","لا تتأثر أبداً","تتضاعف","العلاقة عكسية بين السعر والكمية المطلوبة.",1],
+["ما الفرق بين الربح والتدفق النقدي؟","قد تكون المؤسسة رابحة ولا تملك سيولة","لا فرق بينهما","التدفق النقدي هو الضرائب","الربح يخص البنوك فقط","البيع بالآجل يسجل ربحاً قبل تحصيل المال.",2],
+["ما هي تكلفة الفرصة البديلة؟","قيمة أفضل بديل تخليت عنه","تكلفة الإعلان","غرامة التأخير","سعر الشراء","كل قرار يعني التخلي عن شيء آخر.",2],
+["ماذا يقيس العائد على الاستثمار ROI؟","الربح مقارنة بتكلفة الاستثمار","عدد المستثمرين","حجم رأس المال فقط","مدة المشروع","ROI = (العائد − التكلفة) ÷ التكلفة × 100.",2]],
+rs:[
+["ما هي الفرضية في البحث العلمي؟","إجابة مؤقتة قابلة للاختبار","نتيجة مؤكدة","قائمة المراجع","عنوان البحث","تُختبر بالبيانات فتُقبل أو تُرفض.",1],
+["ما الوسيط للقيم: 3، 7، 8، 12، 20؟","8","10","7","12","الوسيط هو القيمة الوسطى بعد الترتيب.",1],
+["أيّ المقاييس أقل تأثراً بالقيم المتطرفة؟","الوسيط","المتوسط الحسابي","المدى","المجموع","قيمة ضخمة واحدة ترفع المتوسط كثيراً ولا تغير الوسيط غالباً.",2],
+["وجود ارتباط بين متغيرين يعني:","أنهما يتغيران معاً دون إثبات السببية","أن الأول سبب الثاني حتماً","أنهما متطابقان","أن العينة خاطئة","قد يوجد عامل ثالث يفسر العلاقة.",2],
+["ما هي العينة العشوائية البسيطة؟","لكل فرد في المجتمع فرصة متساوية للاختيار","أول من تقابله","أصدقاء الباحث","المتطوعون فقط","تقلل تحيز الاختيار.",2],
+["ما السرقة العلمية؟","نسب أفكار أو نصوص الغير إلى النفس","الاقتباس مع ذكر المصدر","قراءة المقالات","جمع البيانات","التوثيق السليم يحمي الباحث.",1],
+["أي رسم يناسب إظهار تطور المبيعات عبر الأشهر؟","المنحنى الخطي","الدائرة النسبية","خريطة الكلمات","الجدول التنظيمي","الخط يبرز الاتجاه عبر الزمن.",1],
+["ما أداة البحث النوعي من بين هذه؟","المقابلة المعمقة","معامل الارتباط","الانحراف المعياري","استبيان بأسئلة رقمية فقط","المقابلة تكشف الدوافع والمعاني.",2]],
+ss:[
+["ما هو الإنصات الفعال؟","التركيز والتأكد من فهم المتحدث","الانتظار للرد فقط","مقاطعته لتصحيحه","النظر إلى الهاتف","إعادة صياغة ما قاله طريقة جيدة للتأكد.",1],
+["في مصفوفة أيزنهاور، ماذا تفعل بالمهم غير العاجل؟","تخطط له وتحدد موعداً","تحذفه","تفوضه دائماً","تتجاهله","إهماله يحوله لاحقاً إلى أزمة عاجلة.",2],
+["حرف S في الأهداف الذكية SMART يعني:","محدد","سريع","سهل","سري","Specific، ثم قابل للقياس والتحقيق، ذو صلة ومحدد بزمن.",1],
+["ما أفضل طريقة لتقديم ملاحظة لزميل؟","وصف السلوك وأثره واقتراح تحسين","انتقاد شخصيته","قولها أمام الجميع بسخرية","تجاهل الأمر دائماً","الملاحظة المركزة على السلوك أسهل قبولاً.",1],
+["ماذا يعني BATNA في التفاوض؟","أفضل بديل إن لم يتم الاتفاق","أول عرض مقدم","السعر النهائي","موعد التوقيع","كلما كان بديلك أقوى كان موقفك التفاوضي أفضل.",3],
+["ما قاعدة تقنية بومودورو المعتادة؟","25 دقيقة تركيز ثم 5 دقائق راحة","ساعتان دون توقف","5 دقائق عمل و25 راحة","العمل ليلاً فقط","فترات قصيرة منتظمة تساعد على التركيز.",1],
+["اختلف عضوان في فريقك حول فكرة. ما التصرف الأنسب؟","سماع الطرفين والاحتكام لهدف المشروع","اختيار رأي صديقك","إلغاء المشروع","إسكاتهما","الخلاف المُدار جيداً يحسن القرار.",1],
+["ما هو «عرض المصعد» (Elevator Pitch)؟","تقديم موجز ومقنع للفكرة في أقل من دقيقة تقريباً","إعلان داخل المصاعد","تقرير مالي مفصل","عرض من 50 شريحة","مفيد في المعارض والمسابقات.",2]]};
+
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const KINDS={classic:'الكلاسيكي',launch:'تحدي الإطلاق',survive:'البقاء'};
+const INFO={classic:'عدد محدد من الأسئلة، فردياً أو بين الفرق.',launch:'60 ثانية لإطلاق مشروعك عبر 5 مراحل. كل خطأ يخصم 5 ثوانٍ.',survive:'3 محاولات فقط. استمر ما استطعت.'};
+const STAGES=[['الفكرة','st'],['الدراسة','rs'],['التسويق','mk'],['المتجر','ec'],['التمويل','fi']];
+const BADGES={first:'الخطوة الأولى',clean:'بلا أخطاء',streak:'5 متتالية',launch:'أطلقت مشروعك',fast:'إطلاق في أقل من 30 ث',survivor:'صمدت 15 سؤالاً'};
+const cfg={kind:'classic',level:0,teams:1,cats:new Set(Object.keys(CATS)),count:10,time:20,names:['','','','']};
+let G=null,tick=null,audio=null,soundOn=true,musicTimer=null,view={kind:'classic',when:'today'};
+
+/* ---------- sound ---------- */
+function tone(f,at=0,len=.18,type='sine',vol=.12){
+  try{audio=audio||new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len+.02)}catch(e){}
+}
+const SFX={
+  click:()=>tone(520,0,.05,'triangle',.06),
+  ok:()=>{tone(660);tone(880,.1);tone(1320,.2,.25)},
+  bad:()=>{tone(220,0,.2,'sawtooth',.08);tone(150,.15,.3,'sawtooth',.08)},
+  tick:()=>tone(1000,0,.05,'square',.05),
+  start:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.09,.15,'triangle')),
+  win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.13,.25,'triangle')),
+  lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,i*.18,.3,'triangle'))
+};
+const sfx=n=>{if(soundOn)SFX[n]()};
+function music(on){
+  clearInterval(musicTimer);musicTimer=null;let i=0;
+  const notes=[196,247,294,392,294,247,220,262,330,440,330,262];
+  if(on)musicTimer=setInterval(()=>tone(notes[i++%notes.length],0,.35,'sine',.035),300);
+}
+
+/* ---------- mascot & effects ---------- */
+function mood(m,text){
+  const M={idle:'M26 46 Q35 52 44 46',happy:'M24 44 Q35 58 46 44',sad:'M26 50 Q35 41 44 50',worry:'M27 48 L31 45 L35 48 L39 45 L43 48'};
+  $('mouth').setAttribute('d',M[m]);if(text)$('say').textContent=text;
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){
+  if(calm)return;
+  const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.6,v:2+Math.random()*4,d:Math.random()*2-1,col:['#d9a21b','#7f6724','#2f9e6e','#4c6ef5','#e8590c'][Math.random()*5|0]}));
+  const t0=performance.now();
+  (function frame(t){x.clearRect(0,0,c.width,c.height);if(t-t0>2800)return;P.forEach(p=>{p.y+=p.v;p.x+=p.d;x.fillStyle=p.col;x.fillRect(p.x,p.y,7,11)});requestAnimationFrame(frame)})(t0);
+}
+function shake(){const o=$('opts');o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake');try{navigator.vibrate?.(120)}catch(e){}}
+
+/* ---------- setup ---------- */
+function chips(box,items,isOn,pick,redraw=drawSetup){
+  box.replaceChildren(...items.map(([v,label])=>{const b=el('button',label,'chip');b.setAttribute('aria-pressed',isOn(v));b.onclick=()=>{sfx('click');pick(v);redraw()};return b}));
+}
+function drawSetup(){
+  chips($('kind'),Object.entries(KINDS),v=>cfg.kind===v,v=>cfg.kind=v);
+  $('kindinfo').textContent=INFO[cfg.kind];
+  chips($('mode'),[[1,'فردي'],[2,'فريقان'],[3,'3 فرق'],[4,'4 فرق']],v=>cfg.teams===v,v=>cfg.teams=v);
+  chips($('level'),[[0,'مختلط'],[1,'سهل'],[2,'متوسط'],[3,'صعب']],v=>cfg.level===v,v=>cfg.level=v);
+  chips($('cats'),Object.entries(CATS),v=>cfg.cats.has(v),v=>{cfg.cats.has(v)?cfg.cats.size>1&&cfg.cats.delete(v):cfg.cats.add(v)});
+  chips($('count'),[[10,'10'],[15,'15'],[20,'20']],v=>cfg.count===v,v=>cfg.count=v);
+  chips($('time'),[[15,'15 ثانية'],[20,'20 ثانية'],[30,'30 ثانية'],[0,'بلا مؤقت']],v=>cfg.time===v,v=>cfg.time=v);
+  const classic=cfg.kind==='classic',teams=classic&&cfg.teams>1;
+  $('fmode').hidden=$('fcount').hidden=!classic;
+  $('fcats').hidden=$('ftime').hidden=cfg.kind==='launch';
+  $('player').hidden=teams;$('names').hidden=!teams;
+  $('names').replaceChildren(...Array.from({length:teams?cfg.teams:0},(_,i)=>{const n=el('input');n.type='text';n.id='team'+i;n.maxLength=20;n.placeholder='اسم الفريق '+(i+1);n.setAttribute('aria-label',n.placeholder);n.value=cfg.names[i];n.oninput=()=>cfg.names[i]=n.value;return n}));
+  const n=Object.keys(load('afaq-badges',{})).length;
+  $('best').textContent=n?'شاراتك على هذا الجهاز: '+n+' من '+Object.keys(BADGES).length:'';
+}
+function show(id){['setup','game','end'].forEach(s=>$(s).hidden=s!==id)}
+function sunAt(p){const a=Math.PI*p;$('sun').setAttribute('cx',180+150*Math.cos(a));$('sun').setAttribute('cy',84-70*Math.sin(a))}
+
+/* ---------- game ---------- */
+function buildPool(cats){
+  // unseen first, then closest to the chosen level
+  const seen=new Set(load('afaq-seen',[]));
+  const all=shuffle(cats.flatMap(c=>BANK[c].map((d,i)=>({id:c+i,cat:c,d}))));
+  const rank=x=>(cfg.level?Math.abs(x.d[6]-cfg.level)*10:0)+(seen.has(x.id)?1:0);
+  return all.sort((a,b)=>rank(a)-rank(b));
+}
+function start(){
+  const kind=cfg.kind,size=kind==='classic'?cfg.teams:1;
+  const pool=kind==='launch'?[]:buildPool([...cfg.cats]);
+  let n=kind==='classic'?Math.min(cfg.count,pool.length):pool.length;if(kind==='classic')n-=n%size;
+  G={kind,i:0,n,pool,done:false,log:[],armed:false,lives:3,stage:0,mistakes:0,maxStreak:0,saved:false,
+     stages:kind==='launch'?STAGES.map(s=>buildPool([s[1]])):null,
+     teams:Array.from({length:size},(_,i)=>({name:size===1?$('player').value.trim():(cfg.names[i].trim()||'الفريق '+(i+1)),score:0,streak:0,right:0,used:{}}))};
+  $('quit').textContent='إنهاء الجولة';
+  if(kind==='launch')G.left=G.total=60;
+  show('game');sfx('start');mood('idle',kind==='launch'?'العدّ التنازلي بدأ، أطلق مشروعك!':'بالتوفيق!');
+  ask();
+  if(kind==='launch')run();
+}
+const team=()=>G.teams[G.i%G.teams.length];
+function run(){
+  clearInterval(tick);let last=Date.now(),sec=Math.ceil(G.left);paint();
+  tick=setInterval(()=>{
+    const now=Date.now();G.left-=(now-last)/1000;last=now;
+    if(G.left<=0){G.left=0;paint();G.kind==='launch'?finish():answer(-1);return}
+    const s=Math.ceil(G.left);if(s!==sec){sec=s;if(s<=5){sfx('tick');mood('worry')}}
+    paint();
+  },100);
+}
+function paint(){$('bar').firstElementChild.style.width=Math.min(100,G.left/G.total*100)+'%';$('bar').classList.toggle('low',G.left<=(G.kind==='launch'?15:5));$('clock').textContent=(G.kind==='launch'?G.left.toFixed(1):Math.ceil(G.left))+' ث'}
+function ask(){
+  const launch=G.kind==='launch';
+  const x=G.cur=(launch?G.stages[G.stage]:G.pool).shift();G.done=false;
+  const seen=load('afaq-seen',[]).filter(id=>id!==x.id);seen.push(x.id);save('afaq-seen',seen.slice(-40));
+  const [q,right,a,b,c,,lvl]=x.d;
+  G.options=shuffle([right,a,b,c]);
+  $('progress').textContent=launch?'المرحلة '+(G.stage+1)+' من 5':G.kind==='survive'?'السؤال '+(G.i+1):'السؤال '+(G.i+1)+' من '+G.n;
+  $('meta').textContent=CATS[x.cat]+' · '+['سهل','متوسط','صعب'][lvl-1]+(G.teams.length>1?' · دور: '+team().name:'');
+  $('q').textContent=q;
+  $('opts').replaceChildren(...G.options.map((o,i)=>{const btn=el('button',null,'opt');const s=el('span',o);s.dir='auto';btn.append(el('b',['1','2','3','4'][i]),s);btn.onclick=()=>answer(i);return btn}));
+  $('note').hidden=$('next').hidden=true;$('helps').hidden=launch;
+  const u=team().used;$('h50').disabled=!!u.h50;$('htime').disabled=!!u.htime||!cfg.time;$('hskip').disabled=!!u.hskip||!G.pool.length;
+  $('steps').hidden=!launch;
+  if(launch)$('steps').replaceChildren(...STAGES.map((s,i)=>el('span',s[0],i<G.stage?'lit':i===G.stage?'cur':'')));
+  sunAt(launch?G.stage/5:G.kind==='survive'?Math.min(G.i/15,1):G.i/G.n);hud();
+  if(!launch){
+    clearInterval(tick);G.left=G.total=cfg.time;
+    $('bar').hidden=!cfg.time;$('clock').textContent='';
+    if(cfg.time)run();
+  }else $('bar').hidden=false;
+}
+function hud(){
+  const solo=G.teams.length===1,t=G.teams[0];
+  $('score').textContent=G.kind==='launch'?'الأخطاء: '+G.mistakes:!solo?'':(G.kind==='survive'?'♥'.repeat(G.lives)+'♡'.repeat(3-G.lives)+' · ':'')+'النقاط: '+t.score+(t.streak>1?' · سلسلة '+t.streak:'');
+  $('board').hidden=solo;
+  if(!solo)$('board').replaceChildren(...G.teams.map(t=>{const d=el('div',t.name,'team'+(t===team()?' now':''));d.append(el('strong',t.score));return d}));
+}
+function answer(i){
+  if(G.done)return;G.done=true;clearInterval(tick);
+  const [q,right,,,,why,lvl]=G.cur.d,t=team(),ok=G.options[i]===right,launch=G.kind==='launch';
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(G.options[j]===right){b.classList.add('ok');b.append(' ✓')}else if(j===i){b.classList.add('bad');b.append(' ✗')}});
+  let pts=0;
+  if(ok){t.streak++;t.right++;G.maxStreak=Math.max(G.maxStreak,t.streak);pts=50+50*lvl+(!launch&&cfg.time?Math.round(50*G.left/G.total):0)+Math.min(t.streak-1,5)*10;t.score+=pts;sfx('ok');mood('happy',t.streak>2?'رائع! '+t.streak+' متتالية':'أحسنت!')}
+  else{t.streak=0;G.mistakes++;if(G.kind==='survive')G.lives--;if(launch){G.left=Math.max(0,G.left-5);paint()}sfx('bad');shake();mood('sad',launch?'−5 ثوانٍ! ركّز':'لا بأس، تعلّمنا شيئاً')}
+  G.log.push({q,right,mine:i<0?'انتهى الوقت':G.options[i],ok,who:G.teams.length>1?t.name:''});
+  $('verdict').textContent=ok?(launch?'صحيح، اكتملت المرحلة':'إجابة صحيحة، +'+pts+' نقطة'):(i<0?'انتهى الوقت':launch?'خطأ، −5 ثوانٍ':'إجابة خاطئة');
+  $('verdict').style.cssText='font-weight:700;color:var(--'+(ok?'ok':'bad')+')';
+  $('why').textContent=why;$('note').hidden=false;$('helps').hidden=true;
+  hud();
+  if(launch){
+    // clock is paused while the correction is on screen
+    if(ok){G.stage++;sunAt(G.stage/5);$('steps').children[G.stage-1].className='lit'}
+    const game=G;
+    G.wait=setTimeout(()=>{if(G!==game)return;if(G.stage===5||G.left<=0)return finish();if(!G.stages[G.stage].length)G.stages[G.stage]=buildPool([STAGES[G.stage][1]]);ask();run()},ok?1100:2200);
+    return;
+  }
+  const over=G.kind==='survive'?(!G.lives||!G.pool.length):G.i+1>=G.n||!G.pool.length;
+  $('next').hidden=false;$('next').textContent=over?'عرض النتيجة':'السؤال التالي';$('next').onclick=()=>{if(over)return finish();G.i++;ask()};
+  $('next').focus({preventScroll:true});
+}
+function stop(){clearInterval(tick);if(G){clearTimeout(G.wait);G.done=true}}
+
+/* ---------- results, badges, ranking ---------- */
+function finish(){
+  stop();show('end');
+  const solo=G.teams.length===1,played=G.log.length,t=G.teams[0],launch=G.kind==='launch',won=launch&&G.stage===5;
+  let good=true;
+  G.time=60-G.left;
+  if(launch){
+    $('title').textContent=won?'انطلق مشروعك!':'توقف الإطلاق';
+    $('final').textContent=won?G.time.toFixed(1)+' ث':G.stage+' / 5';
+    $('summary').textContent=(won?'اكتملت المراحل الخمس':'المراحل المكتملة')+' · الأخطاء: '+G.mistakes;good=won;
+  }else if(solo){
+    const r=played?t.right/played:0;
+    $('title').textContent=G.kind==='survive'?'صمدت '+t.right+' إجابة صحيحة':r>=.8?'رتبتك: قائد آفاق':r>=.5?'رتبتك: مبتكر صاعد':'رتبتك: مستكشف، والأفق أمامك';
+    $('final').textContent=t.score;
+    $('summary').textContent=t.right+' إجابة صحيحة من '+played;good=G.kind==='survive'?t.right>=10:r>=.5;
+  }else{
+    const rank=G.teams.slice().sort((a,b)=>b.score-a.score),win=rank.filter(x=>x.score===rank[0].score);
+    $('title').textContent=win.length>1?'تعادل في الصدارة':'الفريق الفائز';
+    $('final').textContent=win.map(x=>x.name).join(' و ');
+    $('summary').textContent=rank.map(x=>x.name+': '+x.score).join(' · ');
+  }
+  if(good){sfx('win');confetti();mood('happy','يا له من أداء!')}else{sfx('lose');mood('sad','جرّب مرة أخرى، أنا أثق بك')}
+  const rankable=solo&&(launch?won:t.score>0);
+  $('saverow').hidden=!rankable;$('savename').value=t.name;$('savebtn').disabled=false;$('savebtn').textContent='حفظ في الترتيب';
+  if(rankable&&t.name)record();
+  const got=load('afaq-badges',{}),fresh={first:played>0,clean:played>=5&&!G.mistakes,streak:G.maxStreak>=5,launch:won,fast:won&&G.time<30,survivor:G.kind==='survive'&&played>=15};
+  if(solo){Object.keys(fresh).forEach(k=>{if(fresh[k])got[k]=1});save('afaq-badges',got)}
+  $('badges').hidden=!solo;
+  $('badges').replaceChildren(...Object.entries(BADGES).map(([k,v])=>el('span',(got[k]?'★ ':'☆ ')+v,got[k]?'got':'')));
+  $('log').hidden=true;
+  $('log').replaceChildren(...G.log.map(e=>{const li=el('li',(e.who?e.who+' — ':'')+e.q);li.append(el('p',e.ok?'✓ '+e.right:'✗ إجابتك: '+e.mine+' · الصحيحة: '+e.right,'mute'));return li}));
+  $('share').textContent='نسخ النتيجة';
+}
+function record(){
+  const name=$('savename').value.trim();
+  if(!name){$('savename').focus();return}
+  if(G.saved)return;G.saved=true;
+  const list=load('afaq-rank',[]);
+  list.push({kind:G.kind,name,v:G.kind==='launch'?+G.time.toFixed(1):G.teams[0].score,m:G.mistakes,at:Date.now()});
+  save('afaq-rank',list.slice(-300));
+  $('savebtn').disabled=true;$('savebtn').textContent='تم الحفظ';
+}
+function drawRank(){
+  chips($('rkind'),Object.entries(KINDS),v=>view.kind===v,v=>view.kind=v,drawRank);
+  chips($('rwhen'),[['today','اليوم'],['all','كل الأوقات']],v=>view.when===v,v=>view.when=v,drawRank);
+  const launch=view.kind==='launch',today=new Date().toDateString();
+  const rows=load('afaq-rank',[]).filter(r=>r.kind===view.kind&&(view.when==='all'||new Date(r.at).toDateString()===today)).sort((a,b)=>(launch?a.v-b.v:b.v-a.v)||a.m-b.m).slice(0,10);
+  const tr=(cells,tag='td')=>{const r=el('tr');cells.forEach(c=>r.append(el(tag,c)));return r};
+  $('rhead').replaceChildren(tr(['#','اللاعب',launch?'الزمن (ث)':'النقاط','الأخطاء'],'th'));
+  $('rbody').replaceChildren(...(rows.length?rows.map((r,i)=>tr([i+1,r.name,r.v,r.m])):[tr(['—','لا نتائج بعد، كن أول المتصدرين','',''])]));
+}
+
+/* ---------- controls ---------- */
+function home(){stop();sunAt(0);show('setup');drawSetup();mood('idle','اختر تحديك!')}
+function armed(btn,label,action){
+  if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label;return action()}
+  btn.dataset.armed=1;btn.textContent='اضغط مجدداً للتأكيد';setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label},3000);
+}
+$('start').onclick=start;
+$('h50').onclick=()=>{team().used.h50=1;$('h50').disabled=true;sfx('click');shuffle(G.options.map((o,i)=>i).filter(i=>G.options[i]!==G.cur.d[1])).slice(0,2).forEach(i=>{const b=$('opts').children[i];b.disabled=true;b.classList.add('gone')})};
+$('htime').onclick=()=>{team().used.htime=1;$('htime').disabled=true;sfx('click');G.left+=15;G.total=Math.max(G.total,G.left);paint()};
+$('hskip').onclick=()=>{team().used.hskip=1;sfx('click');ask()};
+$('quit').onclick=()=>armed($('quit'),'إنهاء الجولة',finish);
+$('nextp').onclick=()=>{const go=()=>{$('player').value='';home();$('player').focus()};$('game').hidden?go():armed($('nextp'),'اللاعب التالي',go)};
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').setAttribute('aria-pressed',soundOn);sfx('click')};
+$('music').onclick=()=>{const on=!musicTimer;music(on);$('music').setAttribute('aria-pressed',on)};
+$('full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch(e){}};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('rankbtn').onclick=()=>{if(!$('game').hidden)return mood('worry','أنهِ الجولة أولاً لرؤية الترتيب');view.kind=cfg.kind;drawRank();$('rank').showModal()};
+$('rclose').onclick=()=>$('rank').close();
+$('rclear').onclick=()=>armed($('rclear'),'مسح الترتيب',()=>{save('afaq-rank',[]);drawRank()});
+$('savebtn').onclick=record;
+$('again').onclick=home;
+$('review').onclick=()=>$('log').hidden=!$('log').hidden;
+$('share').onclick=()=>{
+  const text='مسابقة آفاق — '+KINDS[G.kind]+'\n'+$('title').textContent+': '+$('final').textContent+'\n'+$('summary').textContent;
+  const fail=()=>{getSelection().selectAllChildren($('summary'));$('share').textContent='حدّد النص وانسخه'};
+  try{navigator.clipboard.writeText(text).then(()=>$('share').textContent='تم النسخ',fail)}catch(e){fail()}
+};
+document.addEventListener('keydown',e=>{
+  if($('rank').open||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON'&&e.key==='Enter')return;
+  if(e.key==='Enter'){if(!$('end').hidden)start();else if(!$('next').hidden&&!$('game').hidden)$('next').click();return}
+  if($('game').hidden||G.done)return;
+  const b=$('opts').children[['1','2','3','4'].indexOf(e.key)];if(b&&!b.disabled)b.click();
+});
+drawSetup();
+</script>
+
+</body></html>
